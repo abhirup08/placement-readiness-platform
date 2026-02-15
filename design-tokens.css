@@ -1,0 +1,50 @@
+/**
+ * KodNest Premium Build System — Design Tokens
+ * Maximum 4 colors. Spacing scale only. No gradients, no glassmorphism.
+ */
+
+:root {
+  /* ——— Color (4 only) ——— */
+  --color-bg: #F7F6F3;
+  --color-text: #111111;
+  --color-accent: #8B0000;
+  --color-success: #2D5A3D;
+  --color-warning: #8B6914;
+
+  /* Optional: borders / muted surfaces (derived from existing palette) */
+  --color-border: rgba(17, 17, 17, 0.12);
+  --color-muted: rgba(17, 17, 17, 0.6);
+
+  /* ——— Spacing (scale only: 8, 16, 24, 40, 64) ——— */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+
+  /* ——— Typography ——— */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, "Segoe UI", system-ui, sans-serif;
+
+  --text-size-sm: 14px;
+  --text-size-body: 17px;
+  --text-size-lead: 18px;
+  --text-size-h3: 1.25rem;
+  --text-size-h2: 1.5rem;
+  --text-size-h1: 2rem;
+
+  --line-height-tight: 1.35;
+  --line-height-body: 1.65;
+  --line-height-relaxed: 1.8;
+
+  --text-max-width: 720px;
+
+  /* ——— Motion ——— */
+  --duration: 180ms;
+  --ease: ease-in-out;
+
+  /* ——— Components ——— */
+  --radius: 6px;
+  --border-width: 1px;
+  --focus-ring: 2px solid var(--color-accent);
+}

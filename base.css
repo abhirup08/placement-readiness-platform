@@ -1,0 +1,163 @@
+/**
+ * KodNest Premium Build System — Base & Layout
+ * Top Bar → Context Header → Workspace + Panel → Proof Footer
+ */
+
+@import "design-tokens.css";
+
+/* ——— Reset (minimal, no heavy overrides) ——— */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-size-body);
+  line-height: var(--line-height-body);
+}
+
+/* ——— Global layout wrapper ——— */
+.kn-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ——— Top Bar ——— */
+.kn-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-bg);
+  flex-shrink: 0;
+}
+
+.kn-topbar__project {
+  font-family: var(--font-sans);
+  font-size: var(--text-size-sm);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.kn-topbar__progress {
+  font-family: var(--font-sans);
+  font-size: var(--text-size-sm);
+  color: var(--color-muted);
+}
+
+.kn-topbar__status {
+  font-size: var(--text-size-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius);
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-muted);
+}
+
+/* ——— Context Header ——— */
+.kn-context-header {
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  flex-shrink: 0;
+}
+
+.kn-context-header__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-size-h1);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  margin: 0 0 var(--space-xs);
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.kn-context-header__subtext {
+  font-size: var(--text-size-body);
+  color: var(--color-muted);
+  margin: 0;
+  max-width: var(--text-max-width);
+}
+
+/* ——— Main content: Workspace + Panel ——— */
+.kn-main {
+  display: flex;
+  flex: 1;
+  gap: var(--space-md);
+  padding: 0 var(--space-md) var(--space-lg);
+  min-height: 0;
+}
+
+.kn-workspace {
+  flex: 0 1 70%;
+  min-width: 0;
+}
+
+.kn-panel {
+  flex: 0 0 30%;
+  min-width: 0;
+  max-width: 360px;
+}
+
+/* ——— Proof Footer (persistent) ——— */
+.kn-proof-footer {
+  padding: var(--space-md) var(--space-md);
+  border-top: var(--border-width) solid var(--color-border);
+  background: var(--color-bg);
+  flex-shrink: 0;
+}
+
+.kn-proof-footer__title {
+  font-size: var(--text-size-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+  margin: 0 0 var(--space-sm);
+}
+
+.kn-proof-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.kn-proof-footer__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-size-sm);
+  color: var(--color-text);
+}
+
+/* ——— Text block constraint ——— */
+.kn-text-block {
+  max-width: var(--text-max-width);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ——— Transitions (global) ——— */
+.kn-topbar,
+.kn-context-header,
+.kn-main,
+.kn-proof-footer,
+button,
+input,
+[class^="kn-btn"],
+[class^="kn-card"] {
+  transition: border-color var(--duration) var(--ease),
+              background-color var(--duration) var(--ease),
+              color var(--duration) var(--ease),
+              box-shadow var(--duration) var(--ease);
+}

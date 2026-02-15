@@ -1,0 +1,173 @@
+/**
+ * KodNest Premium Build System — Components
+ * Primary = solid deep red. Secondary = outlined. Same hover and radius everywhere.
+ */
+
+@import "design-tokens.css";
+
+/* ——— Buttons ——— */
+.kn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-size-sm);
+  font-weight: 500;
+  border-radius: var(--radius);
+  border: var(--border-width) solid transparent;
+  cursor: pointer;
+  transition: border-color var(--duration) var(--ease),
+              background-color var(--duration) var(--ease),
+              color var(--duration) var(--ease);
+}
+
+.kn-btn--primary {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+}
+
+.kn-btn--primary:hover {
+  background: #6e0000;
+  border-color: #6e0000;
+}
+
+.kn-btn--secondary {
+  background: transparent;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.kn-btn--secondary:hover {
+  background: rgba(139, 0, 0, 0.06);
+}
+
+/* ——— Inputs ——— */
+.kn-input {
+  width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-size-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color var(--duration) var(--ease),
+              box-shadow var(--duration) var(--ease);
+}
+
+.kn-input::placeholder {
+  color: var(--color-muted);
+}
+
+.kn-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+/* ——— Cards ——— */
+.kn-card {
+  padding: var(--space-md);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  /* No drop shadow */
+}
+
+/* ——— Secondary Panel: step explanation, prompt box, actions ——— */
+.kn-panel__explanation {
+  font-size: var(--text-size-sm);
+  color: var(--color-muted);
+  margin: 0 0 var(--space-sm);
+  line-height: var(--line-height-body);
+}
+
+.kn-panel__prompt {
+  padding: var(--space-sm);
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.kn-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.kn-panel__actions .kn-btn {
+  flex-shrink: 0;
+}
+
+/* ——— Proof Footer checkboxes ——— */
+.kn-proof-footer__item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.kn-proof-footer__item label {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ——— Status badge variants (Top Bar) ——— */
+.kn-topbar__status--shipped {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.kn-topbar__status--in-progress {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+/* ——— Error state (message only; no blame) ——— */
+.kn-error {
+  padding: var(--space-sm);
+  font-size: var(--text-size-sm);
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-warning);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.kn-error__title {
+  font-weight: 500;
+  margin: 0 0 var(--space-xs);
+}
+
+.kn-error__fix {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* ——— Empty state ——— */
+.kn-empty {
+  padding: var(--space-lg);
+  text-align: center;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.kn-empty__text {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-muted);
+  font-size: var(--text-size-body);
+}
+
+.kn-empty .kn-btn {
+  margin-top: var(--space-xs);
+}
